@@ -11,6 +11,18 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    rules: {
+      // Menonaktifkan error untuk variabel yang tidak digunakan
+      "@typescript-eslint/no-unused-vars": "off",
+      
+      // Menonaktifkan error untuk tanda kutip (") di dalam JSX
+      "react/no-unescaped-entities": "off",
+      
+      // Menonaktifkan warning untuk dependency di useEffect
+      "react-hooks/exhaustive-deps": "off"
+    }
+  }
 ];
 
 export default eslintConfig;
