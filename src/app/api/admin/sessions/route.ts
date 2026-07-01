@@ -1,0 +1,21 @@
+import { NextResponse } from 'next/server';
+
+const API_URL = process.env.FASTAPI_WEB || process.env.FASTAPI_URL || 'http://127.0.0.1:8000';
+
+function getCookieHeader(req: Request): Record<string, string> {
+  const cookie = req.headers.get('cookie') || '';
+  return cookie ? { cookie } : {};
+}
+
+export async function GET(req: Request) {
+  try {
+    const res = await fetch(`${API_URL.replace(/\/+$/, '')}/chat/sessions`, {
+      cache: 'no-store',
+      headers: getCookieHeader(req),
+    });
+    const data = await res.json();
+    return NextResponse.json(data, { status: res.status });
+  } catch {
+    return NextResponse.json({ error: 'Gagal mengambil riwayat chat' }, { status: 500 });
+  }
+}
