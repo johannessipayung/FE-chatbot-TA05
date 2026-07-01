@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { authValidation } from '@/lib/zod/auth.schema';
 
 const API_URL =
-    process.env.FASTAPI_WEB || process.env.FASTAPI_URL || 'http://127.0.0.1:8000';
+    process.env.FASTAPI_WEB || process.env.FASTAPI_URL || 'https://be-web-chatbotta05-production-f7bc.up.railway.app';
 
 export async function POST(
     req: Request

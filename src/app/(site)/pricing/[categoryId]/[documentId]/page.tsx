@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import DocumentChatButton from '@/components/admin/document-chat-button';
 
-const API_URL = process.env.FASTAPI_WEB || process.env.FASTAPI_URL || 'http://127.0.0.1:8000';
+const API_URL = process.env.FASTAPI_WEB || process.env.FASTAPI_URL || 'https://be-web-chatbotta05-production-f7bc.up.railway.app';
 const BASE_API_URL = API_URL.replace(/\/+$/, '');
 
 type Category = {

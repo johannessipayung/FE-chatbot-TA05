@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import DocumentList from '@/components/sections/category-document-list';
 
-const API_URL = process.env.FASTAPI_WEB || process.env.FASTAPI_URL || 'http://127.0.0.1:8000';
+const API_URL = process.env.FASTAPI_WEB || process.env.FASTAPI_URL || 'https://be-web-chatbotta05-production-f7bc.up.railway.app';
 const BASE_API_URL = API_URL.replace(/\/+$/, '');
 
 type Category = {

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-const AI_URL = process.env.FASTAPI_AI || 'http://127.0.0.1:8001';
+const AI_URL = process.env.FASTAPI_AI || 'https://be-web-chatbotta05-production-f7bc.up.railway.app';
 
 export async function POST(req: Request) {
   try {
